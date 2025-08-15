@@ -1,0 +1,86 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfalah Online Quran Academy - Feedback</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="Alfalah log.jpg" alt="Alfalah Online Quran Academy Logo" />
+    <h1>Alfalah Online Quran Academy</h1>
+    <h2>Feedback-Form</h2>
+  </header>
+  <form id="feedbackForm">
+    <label>Name:</label>
+    <input type="text" name="name" required />
+
+    <label>Email:</label>
+    <input type="email" name="email" required />
+
+    <label>Age:</label>
+    <input type="number" name="age" min="5" max="90" required />
+
+    <label>Education:</label>
+    <input type="text" name="education" required />
+
+    <label>Years/Months in Academy:</label>
+    <input type="text" name="years" required />
+
+    <label>Feedback:</label>
+    <textarea name="feedback" rows="4" required></textarea>
+
+    <div class="buttons">
+      <button type="submit">Submit</button>
+    </div>
+  </form>
+<script>
+  // Apna Formspree ka actual endpoint yahan daalo
+  const FORM_ENDPOINT = "https://formspree.io/f/myzpvvgd";
+
+  document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(this);
+    let valid = true;
+
+    // Empty fields check
+    for (let [key, value] of formData.entries()) {
+      if (!value.trim()) {
+        valid = false;
+        break;
+      }
+    }
+
+    if (!valid) {
+      alert("Please fill in all required fields before submitting.");
+      return;
+    }
+
+    // Data send to Formspree
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.fromEntries(formData))
+    })
+    .then(response => {
+      if (response.ok) {
+        alert("Feedback sent successfully!");
+        e.target.reset();
+      } else {
+        alert("Failed to send feedback. Please try again later.");
+      }
+    })
+    .catch(error => {
+      alert("Network error. Please try again later.");
+      console.error(error);
+    });
+  });
+</script>
+
+
+</body>
+</html>
