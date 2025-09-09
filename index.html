@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alfalah Online Quran Academy - Feedback</title>
 <link rel="stylesheet" href="style.css">
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 </head>
 <body>
   <header>
@@ -37,49 +38,41 @@
       <button type="submit">Submit</button>
     </div>
   </form>
-<script>
-  // Apna Formspree ka actual endpoint yahan daalo
-  const FORM_ENDPOINT = "https://formspree.io/f/myzpvvgd";
+
+  
+  
+<script type="text/javascript">
+  (function(){
+    emailjs.init("uiMpLiwatsD3eSZDs"); 
+  })();
 
   document.getElementById("feedbackForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
+    // Validation
     const formData = new FormData(this);
     let valid = true;
-
-    // Empty fields check
-    for (let [key, value] of formData.entries()) {
+    for (let [_, value] of formData.entries()) {
       if (!value.trim()) {
         valid = false;
         break;
       }
     }
-
     if (!valid) {
       alert("Please fill in all required fields before submitting.");
       return;
     }
 
-    // Data send to Formspree
-    fetch(FORM_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(Object.fromEntries(formData))
-    })
-    .then(response => {
-      if (response.ok) {
+    emailjs.sendForm("service_c178r8z", "template_598kdcl", this)
+      .then(function() {
         alert("Feedback sent successfully!");
         e.target.reset();
-      } else {
-        alert("Failed to send feedback. Please try again later.");
-      }
-    })
-    .catch(error => {
-      alert("Network error. Please try again later.");
-      console.error(error);
-    });
+      }, function(error) {
+        alert("Failed to send feedback: " + JSON.stringify(error));
+      });
   });
 </script>
+
 
 
 </body>
